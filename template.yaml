@@ -147,6 +147,16 @@ Resources:
               - !Sub "arn:aws:s3:::${WebsiteS3Bucket}/*"
             Principal:
               AWS: !Sub "arn:aws:iam::cloudfront:user/CloudFront Origin Access Identity ${CloudFrontOriginAccessIdentity}"
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !Sub "arn:aws:s3:::${WebsiteS3Bucket}"
+              - !Sub "arn:aws:s3:::${WebsiteS3Bucket}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
 
   LambdaEdgeRedirectPostRequests:
     Type: AWS::Serverless::Function
